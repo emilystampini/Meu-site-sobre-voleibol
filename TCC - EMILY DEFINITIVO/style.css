@@ -1,0 +1,599 @@
+
+
+                            /* PÁGINA INICIAL E ESQUELETO */  
+
+
+
+/* Reseta margens e padding padrão do navegador */
+* {
+    margin: 0; /* remove margem padrão de TODOS os elementos */
+    padding: 0; /* remove espaçamento interno padrão */
+    box-sizing: border-box; /* faz largura/altura incluir padding e borda (facilita layout) */
+}
+
+/* Corpo da página */
+body {
+    color: white; /* define cor padrão do texto como branco */
+    padding-top: 100px; /* espaço no topo para não ficar escondido atrás do header fixo */
+
+    /* Imagem de fundo cobrindo toda a tela */
+    background-image: url("https://th.bing.com/th/id/R.2ca0614e0f07eefdab594e4b3e5de25c?rik=t%2fivUvyWhW6wZw&riu=http%3a%2f%2fblocs.xtec.cat%2feducaciofisicaxis%2ffiles%2f2013%2f11%2fVOLEIBOL.jpg&ehk=7IEHiEeSKLKgNNfoUG6Ziu6ufwKjVyWbWivbjWh6Pis%3d&risl=&pid=ImgRaw&r=0");
+    background-size: cover; /* faz a imagem cobrir toda a tela */
+    background-position: center; /* centraliza a imagem */
+    background-repeat: no-repeat; /* evita repetição da imagem */
+
+    min-height: 100vh; /* altura mínima = 100% da tela */
+    display: flex; /* ativa o flexbox */
+    flex-direction: column; /* organiza os elementos em coluna (vertical) */
+}
+
+/* Camada escura sobre a imagem de fundo */
+body::before {
+    content: ""; /* obrigatório para pseudo-elemento aparecer */
+    position: fixed; /* fica fixo na tela */
+    top: 0; left: 0; /* começa no canto superior esquerdo */
+    width: 100%; height: 100%; /* cobre a tela inteira */
+    background-color: rgba(0, 0, 0, 0.6); /* cor preta com transparência */
+    z-index: -1; /* fica atrás de todo o conteúdo */
+}
+
+/* Header fixo no topo */
+header {
+    position: fixed; 
+    /* faz o header ficar fixo na tela
+       mesmo quando você rola a página */
+
+    top: 0; 
+    /* posiciona o header no topo */
+
+    left: 0; 
+    /* posiciona na esquerda */
+
+    width: 100%; 
+    /* ocupa toda a largura da tela */
+
+    z-index: 1000; 
+    /* MUITO IMPORTANTE:
+       garante que o header fique na frente de TODOS os elementos
+       evita que algo "passe por cima" dele */
+
+    background-color: rgba(68, 71, 255, 0.8); 
+    /* cor de fundo com transparência */
+
+    backdrop-filter: blur(5px); 
+    /* efeito de vidro (desfoque do que está atrás) */
+
+    padding: 15px 40px; 
+    /* espaço interno (altura e largura do header) */
+
+    display: flex; 
+    /* ativa flexbox para organizar os elementos internos */
+
+    justify-content: space-between; 
+    /* coloca logo de um lado e menu do outro */
+
+    align-items: center; 
+    /* alinha tudo verticalmente no centro */
+
+    font-family: 'Bebas Neue', sans-serif; 
+    /* define a fonte */
+
+    color: white; 
+    /* cor do texto */
+}
+
+/* Menu de navegação */
+nav {
+    display: flex; /* deixa os links lado a lado */
+    gap: 25px; /* espaço entre os links */
+}
+
+nav a {
+    color: white; /* cor do link */
+    text-decoration: none; /* remove sublinhado */
+    font-weight: bold; /* texto em negrito */
+    padding: 10px; /* aumenta área clicável */
+    transition: 0.3s; /* animações suaves */
+    letter-spacing: 1.5px; /* espaçamento entre letras */
+}
+
+nav a:hover {
+    color: #ffd700; /* muda cor ao passar o mouse */
+    transform: scale(1.1); /* aumenta levemente */
+}
+
+/* Conteúdo principal */
+main {
+    flex: 1; /* faz o main crescer e empurra o footer para baixo */
+    padding: 50px; /* espaço interno */
+}
+
+/* Caixa escura e arredondada para o conteúdo */
+.container {
+    margin: 0 auto; /* centraliza horizontalmente */
+    padding: 30px; /* espaço interno */
+    width: 80%; /* ocupa 80% da largura */
+
+    background-color: rgba(0, 0, 0, 0.5); /* fundo escuro transparente */
+    border-radius: 15px; /* bordas arredondadas */
+    backdrop-filter: blur(5px); /* efeito de desfoque */
+}
+
+/* Estilo dos parágrafos */
+p {
+    font-family: 'Poppins', sans-serif; /* fonte do texto */
+    font-size: 16px; /* tamanho da letra */
+    line-height: 1.6; /* altura entre linhas (melhora leitura) */
+    text-align: justify; /* alinha o texto nas duas margens */
+    letter-spacing: 0.5px; /* espaçamento leve entre letras */
+}
+
+/* Título principal */
+h1 {
+    font-family: 'Bebas Neue', sans-serif; /* fonte do título */
+    font-size: 40px; /* tamanho grande */
+}
+
+/* Footer */
+footer {
+    margin-top: auto; /* ISSO empurra o footer pra baixo */
+
+    display: flex; /* usa flexbox */
+    align-items: center; /* centraliza verticalmente */
+    justify-content: center; /* centraliza horizontalmente */
+
+    background-color: #222; /* fundo escuro */
+    color: white; /* texto branco */
+
+    padding: 15px; /* espaço interno */
+    width: 100%; /* ocupa toda a largura */
+}
+
+footer p {
+    font-size: 12px; /* texto menor */
+}
+
+
+                                 /*FUNDAMENTOS*/
+
+
+
+/* CARDS CLICÁVEIS */
+.cards {
+    display: grid; /* organiza automaticamente em grade */
+
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* cria colunas responsivas automaticamente */
+
+    gap: 25px; /* espaço entre os cards */
+
+    margin: 40px auto; /* centraliza e cria espaçamento externo */
+    width: 80%; /* largura total da área de cards */
+}
+
+/* Card individual */
+.cards .card {
+    position: relative; /* permite posicionar elementos internos */
+
+    width: 100%; /* ocupa todo espaço da coluna */
+    height: 200px; /* altura fixa */
+
+    border-radius: 15px; /* bordas arredondadas */
+    overflow: hidden; /* esconde conteúdo que ultrapassa */
+
+    text-decoration: none; /* remove estilo de link */
+    color: white; /* cor do texto */
+
+    transition: 0.3s; /* animações suaves */
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    /* sombra para efeito de profundidade */
+}
+
+/* Imagem do card */
+.cards .card img {
+    width: 100%; /* ocupa toda largura */
+    height: 100%; /* ocupa toda altura */
+    object-fit: cover; /* ajusta sem distorcer */
+
+    filter: brightness(0.6); /* escurece imagem */
+
+    transition: 0.3s; /* animação suave */
+}
+
+/* Overlay (texto que aparece no hover) */
+.cards .card .overlay {
+    position: absolute; /* fica sobre a imagem */
+    bottom: 0; /* alinhado na parte inferior */
+    width: 100%; /* ocupa toda largura */
+    padding: 15px; /* espaço interno */
+
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    /* gradiente escuro para melhorar leitura do texto */
+
+    transform: translateY(100%);
+    /* começa escondido abaixo do card */
+
+    transition: 0.3s; /* animação */
+}
+
+/* Título dentro do card */
+.cards .card h3 {
+    margin: 0; /* remove margem */
+    font-size: 18px; /* tamanho do texto */
+}
+
+/* Efeitos ao passar o mouse */
+.cards .card:hover {
+    transform: scale(1.05); /* aumenta levemente o card */
+}
+
+.cards .card:hover img {
+    transform: scale(1.1); /* dá zoom na imagem */
+    filter: brightness(1); /* clareia a imagem */
+}
+
+.cards .card:hover .overlay {
+    transform: translateY(0);
+    /* faz o overlay subir e aparecer */
+}
+
+/* Títulos menores */
+h3 {
+    font-family: 'Bebas Neue', sans-serif; /* fonte */
+    margin-top: 20px; /* espaço acima */
+    font-size: 22px; /* tamanho */
+    color: #ffd700; /* cor dourada */
+    letter-spacing: 1.5px; /* espaçamento */
+}
+
+/* Linha decorativa no título */
+.container h3 {
+    border-left: 4px solid #ffd700; /* linha à esquerda */
+    padding-left: 10px; /* espaço entre linha e texto */
+}
+
+/* Bloco de fundamentos */
+.fundamento {
+    display: flex; /* coloca imagem e texto lado a lado */
+
+    align-items: center; /* alinha verticalmente no centro */
+    gap: 25px; /* espaço entre imagem e texto */
+
+    background: rgba(0, 0, 0, 0.6); /* fundo escuro transparente */
+
+    padding: 20px; /* espaço interno */
+    margin-top: 25px; /* espaço externo acima */
+
+    border-radius: 15px; /* bordas arredondadas */
+
+    transition: 0.3s; /* animação suave */
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    /* sombra para efeito de profundidade */
+}
+
+/* Efeito ao passar o mouse */
+.fundamento:hover {
+    transform: translateY(-5px) scale(1.02);
+    /* sobe levemente e aumenta um pouco */
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    /* sombra mais forte no hover */
+}
+
+/* Imagem do fundamento */
+.fundamento img {
+    width: 300px; /* largura fixa */
+    height: 200px; /* altura fixa */
+    object-fit: cover; /* mantém proporção sem distorcer */
+}
+
+/* Inverte layout em itens pares */
+.fundamento:nth-child(even) {
+    flex-direction: row-reverse; /* imagem vai para o outro lado */
+}
+
+
+                                 /*REGRAS*/
+
+
+
+
+.regras-secao {
+    width: 80%; /* ocupa 80% da tela */
+    margin: 40px auto; /* centraliza e dá espaço vertical */
+    padding: 30px; /* espaçamento interno */
+    background-color: rgba(0,0,0,0.5); /* fundo escuro semi-transparente */
+    border-radius: 15px; /* cantos arredondados */
+    backdrop-filter: blur(5px); /* efeito vidro */
+}
+
+/* Título da seção */
+.regras-secao h1 {
+    font-family: 'Bebas Neue', sans-serif; /* fonte do título */
+    font-size: 36px; /* tamanho grande */
+    color: #ffd700; /* dourado */
+    text-align: center; /* centralizado */
+    margin-bottom: 30px; /* espaço abaixo do título */
+}
+
+/* Cada card de regra */
+.regra {
+    background: rgba(0, 0, 0, 0.6); /* fundo semi-transparente */
+    padding: 20px; /* espaço interno */
+    margin-bottom: 20px; /* espaço entre os cards */
+    border-radius: 15px; /* cantos arredondados */
+    transition: 0.3s; /* animação suave */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4); /* sombra para profundidade */
+}
+
+/* Efeito hover */
+.regra:hover {
+    transform: scale(1.02); /* aumenta levemente */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6); /* sombra mais forte */
+}
+
+/* Título da regra */
+.regra h3 {
+    font-family: 'Bebas Neue', sans-serif; /* fonte título */
+    font-size: 22px; /* tamanho do título */
+    color: #ffd700; /* dourado */
+    margin-bottom: 10px; /* espaço abaixo do título */
+    border-left: 4px solid #ffd700; /* linha decorativa */
+    padding-left: 10px; /* espaço entre linha e texto */
+    display: flex; /* coloca ícone e texto na mesma linha */
+    align-items: center; /* centraliza verticalmente */
+    gap: 10px; /* espaço entre ícone e texto */
+}
+
+/* Ícones das regras */
+.icone {
+    font-size: 22px; /* tamanho do ícone */
+}
+
+/* Texto da regra */
+.regra p {
+    font-family: 'Poppins', sans-serif; /* fonte parágrafo */
+    font-size: 15px; /* tamanho da letra */
+    line-height: 1.6; /* altura entre linhas */
+    letter-spacing: 0.5px; /* espaçamento entre letras */
+    text-align: justify; /* justificado */
+}
+
+
+                                 /*HISTÓRIA*/
+
+
+
+/* Container principal da seção */
+.timeline-horizontal-secao {
+    width: 90%; /* ocupa quase toda a largura da tela */
+    margin: 40px auto; /* centraliza horizontalmente */
+    padding: 30px;
+    background-color: rgba(0,0,0,0.5); /* fundo semi-transparente */
+    border-radius: 15px;
+    backdrop-filter: blur(5px); /* efeito vidro */
+}
+
+/* Título da seção */
+.timeline-horizontal-secao h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: #ffd700;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Container da timeline horizontal */
+.timeline-horizontal {
+    display: flex; /* organiza os eventos lado a lado */
+    overflow-x: auto; /* permite rolagem horizontal */
+    gap: 30px; /* espaço entre os eventos */
+    padding-bottom: 20px; /* espaço inferior para scroll */
+}
+
+/* Cada evento horizontal */
+.evento-horizontal {
+    flex: 0 0 300px; /* largura fixa de cada card */
+    background: rgba(0,0,0,0.6);
+    border-radius: 15px;
+    padding: 20px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s; /* animação suave */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Efeito hover nos eventos */
+.evento-horizontal:hover {
+    transform: scale(1.05); /* aumenta levemente */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6); /* sombra mais intensa */
+}
+
+/* CAIXA DO ÍCONE (padroniza tamanho) */
+.evento-horizontal .icone {
+    width: 300px;   /* largura fixa */
+    height: 300px;  /* altura fixa */
+
+    display: flex; 
+    /* ativa flexbox */
+
+    align-items: center; 
+    /* centraliza vertical */
+
+    justify-content: center; 
+    /* centraliza horizontal */
+
+    margin-bottom: 10px;
+
+    background: rgba(255, 255, 255, 0.05); 
+    /* fundo leve */
+
+    border-radius: 10px;
+}
+
+/* IMAGEM DENTRO DO ÍCONE */
+.evento-horizontal .icone img {
+    max-width: 80%;
+    max-height: 80%;
+
+    object-fit: contain;
+    /* não deforma a imagem */
+
+    display: block;
+}
+
+.evento-horizontal .icone img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+    /* brilho leve */
+
+    transition: 0.3s;
+}
+
+/* efeito ao passar o mouse */
+.evento-horizontal:hover .icone img {
+    transform: scale(1.2);
+}
+
+/* Conteúdo do evento - título */
+.evento-horizontal .conteudo h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+/* Conteúdo do evento - parágrafo */
+.evento-horizontal .conteudo p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: white;
+}
+
+/* Estilo para a curiosidade */
+.evento-horizontal .conteudo .curiosidade {
+    font-style: italic; /* deixa em itálico */
+    color: #ffd700; /* cor dourada */
+    margin-top: 5px; /* espaço acima do parágrafo */
+}
+
+/* Animação de entrada suave ao carregar a página */
+.evento-horizontal {
+    opacity: 0; /* começa invisível */
+    transform: translateY(20px); /* começa levemente abaixo */
+    animation: aparecer 0.6s forwards; /* animação de entrada */
+}
+
+/* Cada card aparece com atraso progressivo */
+.evento-horizontal:nth-child(1) { animation-delay: 0s; }
+.evento-horizontal:nth-child(2) { animation-delay: 0.2s; }
+.evento-horizontal:nth-child(3) { animation-delay: 0.4s; }
+.evento-horizontal:nth-child(4) { animation-delay: 0.6s; }
+.evento-horizontal:nth-child(5) { animation-delay: 0.8s; }
+.evento-horizontal:nth-child(6) { animation-delay: 1s; }
+
+/* Keyframes da animação */
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+/* SOBRE MIM + CONTATO */
+
+
+
+.sobre-contato-secao {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 40px 50px;
+  background-color: rgba(0, 0, 0, 0.8); /* fundo escuro para destacar */
+  border-radius: 15px;
+  backdrop-filter: blur(7px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+.sobre-contato-container {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  flex-wrap: wrap; /* para telas pequenas empilhar */
+}
+
+/* Imagem */
+.sobre-mim img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 15px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+  object-fit: cover;
+}
+
+/* Texto e contatos */
+.contato-texto {
+  flex: 1;
+  min-width: 280px;
+}
+
+/* Títulos */
+.sobre-contato-secao h1,
+.sobre-contato-secao h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  color: #ffd700;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+/* Parágrafos */
+.sobre-contato-secao p {
+  line-height: 1.6;
+  margin-bottom: 15px;
+  color: #f0f0f0;
+}
+
+/* Curiosidade em itálico e dourado */
+.curiosidade {
+  font-style: italic;
+  color: #ffd700;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* Links redes sociais */
+.redes-sociais a {
+  color: #ffd700;
+  font-weight: bold;
+  text-decoration: none;
+  margin: 0 8px;
+  transition: color 0.3s;
+}
+
+.redes-sociais a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Link do email */
+.contato-texto a[href^="mailto:"] {
+  color: #ffd700;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.contato-texto a[href^="mailto:"]:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
